@@ -1,0 +1,4 @@
+/home/lenovo/Desktop/Programming/cpp-example-plugin/CMakeFiles/edit_cache.dir
+/home/lenovo/Desktop/Programming/cpp-example-plugin/CMakeFiles/rebuild_cache.dir
+/home/lenovo/Desktop/Programming/cpp-example-plugin/_deps/endstone-build/CMakeFiles/edit_cache.dir
+/home/lenovo/Desktop/Programming/cpp-example-plugin/_deps/endstone-build/CMakeFiles/rebuild_cache.dir

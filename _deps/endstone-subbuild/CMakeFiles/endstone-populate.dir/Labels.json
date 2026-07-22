@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/home/lenovo/Desktop/Programming Stuff/cpp-example-plugin/_deps/endstone-subbuild/CMakeFiles/endstone-populate"
+		},
+		{
+			"file" : "/home/lenovo/Desktop/Programming Stuff/cpp-example-plugin/_deps/endstone-subbuild/CMakeFiles/endstone-populate.rule"
+		},
+		{
+			"file" : "/home/lenovo/Desktop/Programming Stuff/cpp-example-plugin/_deps/endstone-subbuild/CMakeFiles/endstone-populate-complete.rule"
+		},
+		{
+			"file" : "/home/lenovo/Desktop/Programming Stuff/cpp-example-plugin/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-build.rule"
+		},
+		{
+			"file" : "/home/lenovo/Desktop/Programming Stuff/cpp-example-plugin/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-configure.rule"
+		},
+		{
+			"file" : "/home/lenovo/Desktop/Programming Stuff/cpp-example-plugin/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-download.rule"
+		},
+		{
+			"file" : "/home/lenovo/Desktop/Programming Stuff/cpp-example-plugin/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-install.rule"
+		},
+		{
+			"file" : "/home/lenovo/Desktop/Programming Stuff/cpp-example-plugin/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-mkdir.rule"
+		},
+		{
+			"file" : "/home/lenovo/Desktop/Programming Stuff/cpp-example-plugin/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-patch.rule"
+		},
+		{
+			"file" : "/home/lenovo/Desktop/Programming Stuff/cpp-example-plugin/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-test.rule"
+		},
+		{
+			"file" : "/home/lenovo/Desktop/Programming Stuff/cpp-example-plugin/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"endstone-populate"
+		],
+		"name" : "endstone-populate"
+	}
+}

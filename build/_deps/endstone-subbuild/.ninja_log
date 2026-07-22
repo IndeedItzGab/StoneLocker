@@ -1,0 +1,21 @@
+# ninja log v6
+1	24	1784718133194204230	endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-mkdir	777596ce0965adea
+1	24	1784718133194204230	/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-mkdir	777596ce0965adea
+24	27764	1784718160934399897	endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-download	7a8e531c78e004b5
+24	27764	1784718160934399897	/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-download	7a8e531c78e004b5
+27764	28569	1784718160936399912	endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-update	205b79bbffd6aba5
+27764	28569	1784718160936399912	/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-update	205b79bbffd6aba5
+28569	28592	1784718161762405727	endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-patch	cf5dce5fc2593368
+28569	28592	1784718161762405727	/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-patch	cf5dce5fc2593368
+28592	28616	1784718161786405896	endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-configure	128319ba8dbb7308
+28592	28616	1784718161786405896	/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-configure	128319ba8dbb7308
+28616	28639	1784718161809406058	endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-build	85e453c445a83f8a
+28616	28639	1784718161809406058	/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-build	85e453c445a83f8a
+28639	28663	1784718161833406227	endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-install	a629d38c51ce7c68
+28639	28663	1784718161833406227	/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-install	a629d38c51ce7c68
+28663	28688	1784718161858406403	endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-test	5cf7bad31ce0692
+28663	28688	1784718161858406403	/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-test	5cf7bad31ce0692
+28688	28720	1784718161891406635	CMakeFiles/endstone-populate-complete	12631253309e11db
+28688	28720	1784718161891406635	endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-done	12631253309e11db
+28688	28720	1784718161891406635	/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/CMakeFiles/endstone-populate-complete	12631253309e11db
+28688	28720	1784718161891406635	/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-done	12631253309e11db

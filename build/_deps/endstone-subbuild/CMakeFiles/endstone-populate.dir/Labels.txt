@@ -1,0 +1,14 @@
+# Target labels
+ endstone-populate
+# Source files and their labels
+/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/CMakeFiles/endstone-populate
+/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/CMakeFiles/endstone-populate.rule
+/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/CMakeFiles/endstone-populate-complete.rule
+/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-build.rule
+/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-configure.rule
+/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-download.rule
+/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-install.rule
+/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-mkdir.rule
+/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-patch.rule
+/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-test.rule
+/home/lenovo/Desktop/Programming/cpp-example-plugin/build/_deps/endstone-subbuild/endstone-populate-prefix/src/endstone-populate-stamp/endstone-populate-update.rule
