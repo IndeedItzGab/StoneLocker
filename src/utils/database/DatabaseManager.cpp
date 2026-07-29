@@ -1,0 +1,67 @@
+//
+// Created by lenovo on 7/26/26.
+//
+#include "utils/database/DatabaseManager.h"
+#include <filesystem>
+#include <iostream>
+#include <stdexcept>
+#include <set>
+
+// Reference: https://www.sqlite.org/c3ref/intro.html
+
+namespace stonelocker::database {
+    Manager::Manager(const std::string &path) {
+        namespace fs = std::filesystem;
+        path_ = path;
+
+        if (path.find(".db") == std::string::npos)
+            path_ += ".db";
+
+        fs::create_directory(fs::path(path_).parent_path());
+
+        int rc = sqlite3_open(path_.c_str(), &db_);
+        if (rc != SQLITE_OK)
+            throw std::runtime_error("Failed to open database: " + std::string(sqlite3_errmsg(db_)));
+
+        // Enable WAL mode concurrency
+        execute("PRAGMA journal_mode=WAL;");
+    }
+
+    Manager::~Manager() {
+        close();
+    }
+
+    void Manager::close() {
+        std::lock_guard lock(_mutex);
+        if (db_) {
+            sqlite3_close(db_);
+            db_ = nullptr;
+        }
+    }
+
+    void Manager::execute(const std::string &sql, const std::vector<std::string> &params) {
+        std::lock_guard lock(_mutex);
+
+        sqlite3_stmt *stmt = nullptr;
+        int res = sqlite3_prepare_v2(db_, sql.c_str(), -1, &stmt, nullptr);
+        if (res != SQLITE_OK) {
+            throw std::runtime_error("SQL prepare error" + std::string(sqlite3_errmsg(db_)) +
+                                     " |  Query: " + sql);
+        }
+
+        for (int i = 0; i < static_cast<int>(params.size()); ++i) {
+            sqlite3_bind_text(stmt, i + 1, params[i].c_str(), -1, SQLITE_TRANSIENT);
+        }
+
+        res = sqlite3_step(stmt);
+        sqlite3_finalize(stmt);
+        if (res != SQLITE_DONE) {
+            throw std::runtime_error("SQL step error: " + std::string(sqlite3_errmsg(db_)));
+        }
+    }
+
+    void Manager::createTable(const std::string &table, const std::string &columns) {
+        std::string sql = "CREATE TABLE IF NOT EXISTS \"" + table + "\"" + "(" + columns + ")";
+        execute(sql);
+    }
+}
