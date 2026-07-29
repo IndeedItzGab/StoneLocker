@@ -9,6 +9,9 @@
 #include "./events/PreventBlockInteraction.cpp"
 #include "./events/PreventEntityInteraction.cpp"
 
+
+#include "utils/database/Lands.h"
+
 #include <filesystem>
 #include <fstream>
 
@@ -35,6 +38,12 @@ void StoneLocker::onLoad() {
     std::filesystem::path folder = "./plugins/StoneLocker";
     std::filesystem::create_directory(folder);
 
+    // Create the database(s) folder and file
+    std::filesystem::path databaseFolder = "./plugins/StoneLocker/db";
+    std::filesystem::create_directory(databaseFolder);
+
+    landsDB = std::make_unique<database::Lands>("./plugins/StoneLocker/db/lands.db");
+
     // Create the configuration file for this plugin. ( Currently not used cuz I have not done anything special yet :P )
     std::ofstream config(folder / "config.json");
     config.close();
@@ -49,6 +58,11 @@ void StoneLocker::onEnable() {
     registerEvent(&EventListener::onBlockBreak, *listener_);
     registerEvent(&EventListener::onPlayerInteractBlock, *listener_);
     registerEvent(&EventListener::onPlayerInteractActor, *listener_);
+    // registerEvent(&EventListener::onPacketReceive, *listener_);
+    // 21: Handles update block event - This also allow to make false block (visualization for StoneLocker like GriefPrevention)
+    // 58: Handles level chunk event
+    // registerEvent(&EventListener::onPacketSend, *listener_);
+
 }
 
 void StoneLocker::onDisable() {
@@ -59,16 +73,16 @@ void EventListener::onActorDamage(endstone::ActorDamageEvent &event) {
     events::ProtectEntities(plugin_,event);
 }
 
-void EventListener::onBlockPlace(endstone::BlockPlaceEvent &event) {
-    events::PreventPlaceBlock(plugin_, event);
-}
-
 void EventListener::onBlockBreak(endstone::BlockBreakEvent &event) {
     events::PreventBreakBlock(plugin_, event);
 }
 
 void EventListener::onPlayerInteractBlock(endstone::PlayerInteractEvent &event) {
     events::PreventBlockInteraction(plugin_, event);
+}
+
+void EventListener::onBlockPlace(endstone::BlockPlaceEvent &event) {
+    events::PreventPlaceBlock(plugin_, event);
 }
 
 void EventListener::onPlayerInteractActor(endstone::PlayerInteractActorEvent &event) {

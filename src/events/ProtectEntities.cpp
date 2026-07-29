@@ -12,7 +12,6 @@ namespace stonelocker::events {
         const int locationX = std::floor(entity.getLocation().getX());
         const int locationZ = std::floor(entity.getLocation().getZ());
         const bool isInLand = stonelocker::utils::checkland(std::vector<int>({locationX, locationZ}));
-
         // Still on experimental mode;
         if (isInLand) {
             if (player != nullptr) {

@@ -7,7 +7,7 @@
 namespace stonelocker::events {
     void PreventEntityInteraction(StoneLocker &plugin, endstone::PlayerInteractActorEvent &event) {
         auto &entity = event.getActor();
-        auto *player = event.getActor().asPlayer();
+        auto &player = event.getPlayer();
         //plugin.getLogger().info("{}", entity.getLocation().get);
         const int locationX = std::floor(entity.getLocation().getX());
         const int locationZ = std::floor(entity.getLocation().getZ());
@@ -15,9 +15,7 @@ namespace stonelocker::events {
 
         // Still on experimental mode;
         if (isInLand) {
-            if (player != nullptr) {
-                player->sendMessage("You can't touch this cute entity.");
-            }
+            player.sendMessage("You can't touch this cute entity.");
             event.cancel();
         }
     }

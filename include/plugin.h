@@ -8,6 +8,9 @@
 #include <vector>
 #include <memory>
 
+#include "./utils/database/DatabaseManager.h"
+#include "./utils/database/Lands.h"
+
 namespace stonelocker {
     class EventListener;
     class StoneLocker : public endstone::Plugin {
@@ -16,6 +19,8 @@ namespace stonelocker {
         void onEnable() override;
         void onDisable() override;
         bool onCommand(endstone::CommandSender &sender, const endstone::Command &command, const std::vector<std::string> &args) override;
+
+        std::unique_ptr<database::Lands> landsDB;
     private:
         std::unique_ptr<EventListener> listener_;
     };

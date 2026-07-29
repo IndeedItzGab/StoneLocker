@@ -4,6 +4,19 @@
 #include "plugin.h"
 #include "utils/CheckLand.h"
 
+void writeVarInt(std::string& buffer, int value)
+{
+    while (true) {
+        if ((value & ~0x7F) == 0) {
+            buffer.push_back(static_cast<char>(value));
+            return;
+        }
+
+        buffer.push_back(static_cast<char>((value & 0x7F) | 0x80));
+        value >>= 7;
+    }
+}
+
 namespace stonelocker::events {
     void PreventPlaceBlock(StoneLocker &plugin, endstone::BlockPlaceEvent &event) {
         auto &block = event.getBlock();
