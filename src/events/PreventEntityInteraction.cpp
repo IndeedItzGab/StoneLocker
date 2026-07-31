@@ -2,7 +2,7 @@
 // Created by lenovo on 7/25/26.
 //
 #include "plugin.h"
-#include "utils/CheckLand.h"
+#include "./events/PreventEntityInteraction.h"
 
 namespace stonelocker::events {
     void PreventEntityInteraction(StoneLocker &plugin, endstone::PlayerInteractActorEvent &event) {
@@ -11,7 +11,7 @@ namespace stonelocker::events {
         //plugin.getLogger().info("{}", entity.getLocation().get);
         const int locationX = std::floor(entity.getLocation().getX());
         const int locationZ = std::floor(entity.getLocation().getZ());
-        const bool isInLand = stonelocker::utils::checkland(std::vector<int>({locationX, locationZ}));
+        const int isInLand = plugin.landsDB->check(locationX, locationZ);
 
         // Still on experimental mode;
         if (isInLand) {

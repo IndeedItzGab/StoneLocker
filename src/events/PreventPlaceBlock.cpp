@@ -2,7 +2,8 @@
 // Created by lenovo on 7/25/26.
 //
 #include "plugin.h"
-#include "utils/CheckLand.h"
+#include "./events/PreventPlaceBlock.h"
+#include <string>
 
 void writeVarInt(std::string& buffer, int value)
 {
@@ -23,7 +24,7 @@ namespace stonelocker::events {
         auto &player = event.getPlayer();
         const int locationX = block.getX();
         const int locationZ = block.getZ();
-        const bool &isInLand = stonelocker::utils::checkland(std::vector<int>({locationX, locationZ}));
+        const int isInLand = plugin.landsDB->check(locationX, locationZ);
 
         if (isInLand) {
             player.sendMessage("You can't place block here.");

@@ -8,8 +8,13 @@
 #include <vector>
 #include <memory>
 
-#include "./utils/database/DatabaseManager.h"
 #include "./utils/database/Lands.h"
+
+#include "./events/PreventBlockInteraction.h"
+#include "./events/PreventBreakBlock.h"
+#include "./events/PreventEntityInteraction.h"
+#include "./events/PreventPlaceBlock.h"
+#include "./events/ProtectEntities.h"
 
 namespace stonelocker {
     class EventListener;

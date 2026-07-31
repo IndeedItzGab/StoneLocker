@@ -2,21 +2,28 @@
 // Created by lenovo on 7/24/26.
 //
 #include "plugin.h"
-#include "utils/CheckLand.h"
+#include "events/ProtectEntities.h"
+
+
 
 namespace stonelocker::events {
     void ProtectEntities(StoneLocker &plugin, endstone::ActorDamageEvent &event) {
         auto &entity = event.getActor();
-        auto *player = event.getDamageSource().getActor()->asPlayer();
+        auto *damageActor = event.getDamageSource().getActor();
+        if (damageActor == nullptr)
+            return;
+
+        auto *player = damageActor->asPlayer();
+        if (player == nullptr)
+            return;
+
         //plugin.getLogger().info("{}", entity.getLocation().get);
         const int locationX = std::floor(entity.getLocation().getX());
         const int locationZ = std::floor(entity.getLocation().getZ());
-        const bool isInLand = stonelocker::utils::checkland(std::vector<int>({locationX, locationZ}));
-        // Still on experimental mode;
+        const int isInLand = plugin.landsDB->check(locationX, locationZ);
+
         if (isInLand) {
-            if (player != nullptr) {
-                player->sendMessage("You can't attach this cute entity.");
-            }
+            player->sendMessage("You can't attach this cute entity.");
             event.cancel();
         }
     };

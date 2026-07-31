@@ -3,12 +3,6 @@
 //
 
 #include "plugin.h"
-#include "./events/ProtectEntities.cpp"
-#include "./events/PreventPlaceBlock.cpp"
-#include "./events/PreventBreakBlock.cpp"
-#include "./events/PreventBlockInteraction.cpp"
-#include "./events/PreventEntityInteraction.cpp"
-
 
 #include "utils/database/Lands.h"
 
@@ -22,12 +16,60 @@ ENDSTONE_PLUGIN("stonelocker", "1.0.0", StoneLocker) {
     description="This plugin is still underdevelopment.";
     authors={"IndeedItzGab"};
 
-    command("ping")
-        .description("Ping the plugin noob.")
-        .usages("/ping");
+    command("claim")
+        .description("Claim a land")
+        .usages("/claim <radius:int>");
 
-    permission("stonelocker.command.ping")
+    permission("stonelocker.command.claim")
         .description("Allow user to use this command.")
+        .default_(endstone::PermissionDefault::True);
+
+    command("abandonclaim")
+        .description("abandon a land.")
+        .usages("/abandonclaim");
+
+    permission("stonelocker.command.abandonclaim")
+        .description("Abandon a land.")
+        .default_(endstone::PermissionDefault::True);
+
+    command("trust")
+       .description("Fully trust a player lmfao")
+       .usages("/trust <player: player>");
+
+    permission("stonelocker.command.trust")
+        .description("")
+        .default_(endstone::PermissionDefault::True);
+
+    command("accesstrust")
+       .description("Access trust a player lmfao")
+       .usages("/accesstrust <player: player>");
+
+    permission("stonelocker.command.accesstrust")
+        .description("")
+        .default_(endstone::PermissionDefault::True);
+
+    command("containertrust")
+       .description("container trust a player lmfao")
+       .usages("/containertrust <player: player>");
+
+    permission("stonelocker.command.containertrust")
+        .description("")
+        .default_(endstone::PermissionDefault::True);
+
+    command("permissiontrust")
+       .description("permission trust a player lmfao")
+       .usages("/permissiontrust <player: player>");
+
+    permission("stonelocker.command.permissiontrust")
+        .description("")
+        .default_(endstone::PermissionDefault::True);
+
+    command("untrust")
+       .description("untrust a player lmfao")
+       .usages("/untrust <player: player>");
+
+    permission("stonelocker.command.untrust")
+        .description("")
         .default_(endstone::PermissionDefault::True);
 }
 
@@ -90,8 +132,41 @@ void EventListener::onPlayerInteractActor(endstone::PlayerInteractActorEvent &ev
 }
 
 bool StoneLocker::onCommand(endstone::CommandSender &sender, const endstone::Command &command, const std::vector<std::string> &args) {
-    if (command.getName() == "ping") {
-        sender.sendMessage("Hello world!");
+
+    if (command.getName() == "claim") {
+        int radius = 4;
+
+        if (!args.empty())
+            radius = std::stoi(args[0]);
+
+        std::string xuid = sender.asPlayer()->getXuid();
+        auto senderLocation = sender.asActor()->getLocation();
+        landsDB->createLand(xuid,
+                        std::floor(senderLocation.getX() - static_cast<float>(radius)),
+                        std::floor(senderLocation.getX() + static_cast<float>(radius)),
+                        std::floor(senderLocation.getZ() - static_cast<float>(radius)),
+                        std::floor(senderLocation.getZ() + static_cast<float>(radius)));
+
+        sender.sendMessage("Land created");
+    } else if (command.getName() == "abandonclaim") {
+        const int land = landsDB->check(sender.asActor()->getLocation().getX(), sender.asActor()->getLocation().getZ());
+
+        if (land) {
+            landsDB->deleteLand(land);
+            sender.sendMessage("Land abandoned");
+        } else {
+            sender.sendMessage("You have no land in this location lol bruh noob idk kys!");
+        }
+    } else if (command.getName() == "trust") {
+
+    } else if (command.getName() == "accesstrust") {
+
+    } else if (command.getName() == "containertrust") {
+
+    } else if (command.getName() == "permissiontrust") {
+
+    } else if (command.getName() == "untrust") {
+
     }
     return true;
 }

@@ -1,10 +1,13 @@
 //
-// Created by lenovo on 7/25/26.
+// Created by lenovo on 7/31/26.
 //
 
 #pragma once
-#include <endstone/endstone.hpp>
+#include "endstone/endstone.hpp"
 
 namespace stonelocker {
-    class events;
+    class StoneLocker;
+}
+namespace stonelocker::events {
+    void ProtectEntities(StoneLocker &plugin, endstone::ActorDamageEvent &event);
 }

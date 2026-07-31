@@ -55,13 +55,40 @@ namespace stonelocker::database {
 
         res = sqlite3_step(stmt);
         sqlite3_finalize(stmt);
-        if (res != SQLITE_DONE) {
+        if (res != SQLITE_DONE && res != SQLITE_ROW) {
             throw std::runtime_error("SQL step error: " + std::string(sqlite3_errmsg(db_)));
         }
     }
 
+    std::vector<std::map<std::string, std::string>> Manager::query(const std::string &sql, const std::vector<std::string> &params) {
+        std::lock_guard lock(_mutex);
+        sqlite3_stmt *stmt = nullptr;
+        int res = sqlite3_prepare_v2(db_, sql.c_str(), -1, &stmt, nullptr);
+        if (res != SQLITE_OK) {
+            throw std::runtime_error("SQL prepare error" + std::string(sqlite3_errmsg(db_)));
+        }
+
+        for (int i = 0; i < static_cast<int>(params.size()); ++i) {
+            sqlite3_bind_text(stmt, i + 1, params[i].c_str(), -1, SQLITE_TRANSIENT);
+        }
+
+        std::vector<std::map<std::string, std::string>> result;
+
+        int co = sqlite3_column_count(stmt);
+        while ((res = sqlite3_step(stmt)) == SQLITE_ROW) {
+            std::map<std::string, std::string> param;
+            for (int i = 0; i < co; ++i) {
+                auto cn = sqlite3_column_name(stmt, i);
+                auto cv = reinterpret_cast<const char *>(sqlite3_column_text(stmt, i));
+                param[cn] = cv ? cv : "";
+            }
+            result.push_back(std::move(param));
+        }
+        sqlite3_finalize(stmt);
+        return result;
+    }
+
     void Manager::createTable(const std::string &table, const std::string &columns) {
-        std::string sql = "CREATE TABLE IF NOT EXISTS \"" + table + "\"" + "(" + columns + ")";
-        execute(sql);
+        execute("CREATE TABLE IF NOT EXISTS \"" + table + "\"" + "(" + columns + ")");
     }
 }

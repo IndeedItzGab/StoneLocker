@@ -1,8 +1,9 @@
 # StoneLocker (Experimental)
-This is an advanced version of [LandLocker](https://github.com/IndeedItzGab/LandLocker) written with C++ for [endstone](https://endstone.dev/stable/) software. This is not a port version, since I have to create everything from scratch to maximize my learning in C++
+This is a plugin based of [GriefPrevention](https://github.com/GriefPrevention/GriefPrevention/) written with C++ for [endstone](https://endstone.dev/stable/) software. This is not a port version, since I have to create everything from scratch to maximize my learning in C++
 
 The point of this project was to keep myself busy by learning C++ for the meantime, I will release this project once it is ready to be..
 
+This is still poorly written  (experimenting)
 ## Target Features
 These are the target features that I am planning to implement in and out.
 - **Configuration file** - I'll implement this feature once I am done with everything I think are good enough for publication.

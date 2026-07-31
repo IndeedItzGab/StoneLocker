@@ -3,8 +3,11 @@
 //
 
 #include "plugin.h"
-#include "utils/CheckLand.h"
+#include "./events/PreventBlockInteraction.h"
+#include <map>
+#include <vector>
 
+std::map<std::string, std::vector<int>> lastInteraction;
 namespace stonelocker::events {
     void PreventBlockInteraction(StoneLocker &plugin, endstone::PlayerInteractEvent &event) {
         auto *block = event.getBlock();
@@ -13,9 +16,11 @@ namespace stonelocker::events {
             return;
         const int locationX = block->getX();
         const int locationZ = block->getZ();
-        const bool &isInLand = stonelocker::utils::checkland(std::vector<int>({locationX, locationZ}));
+        const int isInLand = plugin.landsDB->check(locationX, locationZ);
 
-        if (isInLand) {
+        if (isInLand && !player.isSneaking()) {
+            if (lastInteraction[player.getXuid()] == std::vector{locationX, block->getY(), locationZ}) return;
+            lastInteraction[player.getXuid()] = {locationX, block->getY(), locationZ};
             player.sendMessage("You can't touch this expensive block.");
             event.cancel();
         }

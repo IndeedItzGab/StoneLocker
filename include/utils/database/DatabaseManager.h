@@ -27,6 +27,7 @@ namespace stonelocker::database {
 
         void close();
         void execute(const std::string &sql, const std::vector<std::string> &params= {});
+        std::vector<std::map<std::string, std::string>> query(const std::string &sql, const std::vector<std::string> &params = {});
         void createTable(const std::string &table, const std::string &column);
 
     protected:

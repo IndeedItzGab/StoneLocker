@@ -21,18 +21,16 @@ FetchContent_Declare(
         URL https://www.sqlite.org/2026/sqlite-amalgamation-3530400.zip
 )
 FetchContent_MakeAvailable(sqlite3)
-add_library(sqlite3 STATIC ${sqlite3_SOURCE_DIR}/sqlite3.c
-        include/events/ProtectEntities.h
-)
+add_library(sqlite3 STATIC ${sqlite3_SOURCE_DIR}/sqlite3.c)
 target_include_directories(sqlite3 PUBLIC ${sqlite3_SOURCE_DIR})
 set_target_properties(sqlite3 PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-
-endstone_add_plugin(${PROJECT_NAME}
-        src/main.cpp
-        src/utils/database/Lands.cpp
-        src/utils/database/DatabaseManager.cpp
+# Collect all source files
+file(GLOB_RECURSE PLUGIN_SOURCES
+        src/*.cpp
 )
+
+endstone_add_plugin(${PROJECT_NAME} ${PLUGIN_SOURCES})
 
 target_include_directories(${PROJECT_NAME} PRIVATE include ${CMAKE_CURRENT_BINARY_DIR}/include)
 target_link_libraries(${PROJECT_NAME} PRIVATE sqlite3)
