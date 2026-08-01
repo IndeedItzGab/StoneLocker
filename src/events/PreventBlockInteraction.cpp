@@ -16,9 +16,9 @@ namespace stonelocker::events {
             return;
         const int locationX = block->getX();
         const int locationZ = block->getZ();
-        const int isInLand = plugin.landsDB->check(locationX, locationZ);
+        const auto isInLand = plugin.landsDB->check(locationX, locationZ);
 
-        if (isInLand && !player.isSneaking()) {
+        if (isInLand.first > -1 && !player.isSneaking() && isInLand.second != player.getXuid()) {
             if (lastInteraction[player.getXuid()] == std::vector{locationX, block->getY(), locationZ}) return;
             lastInteraction[player.getXuid()] = {locationX, block->getY(), locationZ};
             player.sendMessage("You can't touch this expensive block.");

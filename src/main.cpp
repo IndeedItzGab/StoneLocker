@@ -3,8 +3,8 @@
 //
 
 #include "plugin.h"
-
 #include "utils/database/Lands.h"
+#include "commands/Handler.h"
 
 #include <filesystem>
 #include <fstream>
@@ -16,61 +16,12 @@ ENDSTONE_PLUGIN("stonelocker", "1.0.0", StoneLocker) {
     description="This plugin is still underdevelopment.";
     authors={"IndeedItzGab"};
 
-    command("claim")
-        .description("Claim a land")
-        .usages("/claim <radius:int>");
-
-    permission("stonelocker.command.claim")
-        .description("Allow user to use this command.")
-        .default_(endstone::PermissionDefault::True);
-
-    command("abandonclaim")
-        .description("abandon a land.")
-        .usages("/abandonclaim");
-
-    permission("stonelocker.command.abandonclaim")
-        .description("Abandon a land.")
-        .default_(endstone::PermissionDefault::True);
-
-    command("trust")
-       .description("Fully trust a player lmfao")
-       .usages("/trust <player: player>");
-
-    permission("stonelocker.command.trust")
-        .description("")
-        .default_(endstone::PermissionDefault::True);
-
-    command("accesstrust")
-       .description("Access trust a player lmfao")
-       .usages("/accesstrust <player: player>");
-
-    permission("stonelocker.command.accesstrust")
-        .description("")
-        .default_(endstone::PermissionDefault::True);
-
-    command("containertrust")
-       .description("container trust a player lmfao")
-       .usages("/containertrust <player: player>");
-
-    permission("stonelocker.command.containertrust")
-        .description("")
-        .default_(endstone::PermissionDefault::True);
-
-    command("permissiontrust")
-       .description("permission trust a player lmfao")
-       .usages("/permissiontrust <player: player>");
-
-    permission("stonelocker.command.permissiontrust")
-        .description("")
-        .default_(endstone::PermissionDefault::True);
-
-    command("untrust")
-       .description("untrust a player lmfao")
-       .usages("/untrust <player: player>");
-
-    permission("stonelocker.command.untrust")
-        .description("")
-        .default_(endstone::PermissionDefault::True);
+    for (const auto &[name, cmd] : commands::Handler::instance().commandsw()) {
+        command(cmd.information.name)
+            .description(cmd.information.description)
+            .usages(cmd.information.usages)
+            .permissions(cmd.information.permissions);
+    }
 }
 
 void StoneLocker::onLoad() {
@@ -100,6 +51,8 @@ void StoneLocker::onEnable() {
     registerEvent(&EventListener::onBlockBreak, *listener_);
     registerEvent(&EventListener::onPlayerInteractBlock, *listener_);
     registerEvent(&EventListener::onPlayerInteractActor, *listener_);
+    registerEvent(&EventListener::onBlockExplosion, *listener_);
+    registerEvent(&EventListener::onActorExplosion, *listener_);
     // registerEvent(&EventListener::onPacketReceive, *listener_);
     // 21: Handles update block event - This also allow to make false block (visualization for StoneLocker like GriefPrevention)
     // 58: Handles level chunk event
@@ -131,42 +84,22 @@ void EventListener::onPlayerInteractActor(endstone::PlayerInteractActorEvent &ev
     events::PreventEntityInteraction(plugin_, event);
 }
 
+void EventListener::onBlockExplosion(endstone::BlockExplodeEvent &event) {
+    events::PreventExplosion(plugin_, event);
+}
+
+void EventListener::onActorExplosion(endstone::ActorExplodeEvent &event) {
+    events::PreventExplosion(plugin_, event);
+}
+
+
 bool StoneLocker::onCommand(endstone::CommandSender &sender, const endstone::Command &command, const std::vector<std::string> &args) {
+    auto &registry = commands::Handler::instance();
+    auto commands = registry.commandsw();
+    auto res = commands.find(command.getName());
 
-    if (command.getName() == "claim") {
-        int radius = 4;
-
-        if (!args.empty())
-            radius = std::stoi(args[0]);
-
-        std::string xuid = sender.asPlayer()->getXuid();
-        auto senderLocation = sender.asActor()->getLocation();
-        landsDB->createLand(xuid,
-                        std::floor(senderLocation.getX() - static_cast<float>(radius)),
-                        std::floor(senderLocation.getX() + static_cast<float>(radius)),
-                        std::floor(senderLocation.getZ() - static_cast<float>(radius)),
-                        std::floor(senderLocation.getZ() + static_cast<float>(radius)));
-
-        sender.sendMessage("Land created");
-    } else if (command.getName() == "abandonclaim") {
-        const int land = landsDB->check(sender.asActor()->getLocation().getX(), sender.asActor()->getLocation().getZ());
-
-        if (land) {
-            landsDB->deleteLand(land);
-            sender.sendMessage("Land abandoned");
-        } else {
-            sender.sendMessage("You have no land in this location lol bruh noob idk kys!");
-        }
-    } else if (command.getName() == "trust") {
-
-    } else if (command.getName() == "accesstrust") {
-
-    } else if (command.getName() == "containertrust") {
-
-    } else if (command.getName() == "permissiontrust") {
-
-    } else if (command.getName() == "untrust") {
-
+    if (res != registry.commandsw().end()) {
+        return res->second.handler(*this, sender, args);
     }
-    return true;
+    return false;
 }

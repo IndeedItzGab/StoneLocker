@@ -25,6 +25,7 @@ namespace stonelocker::database {
 
         // Enable WAL mode concurrency
         execute("PRAGMA journal_mode=WAL;");
+        execute("PRAGMA foreign_keys=ON;");
     }
 
     Manager::~Manager() {
@@ -39,7 +40,7 @@ namespace stonelocker::database {
         }
     }
 
-    void Manager::execute(const std::string &sql, const std::vector<std::string> &params) {
+    void Manager::execute(const std::string &sql, const std::vector<std::optional<std::string>> &params) {
         std::lock_guard lock(_mutex);
 
         sqlite3_stmt *stmt = nullptr;
@@ -50,7 +51,9 @@ namespace stonelocker::database {
         }
 
         for (int i = 0; i < static_cast<int>(params.size()); ++i) {
-            sqlite3_bind_text(stmt, i + 1, params[i].c_str(), -1, SQLITE_TRANSIENT);
+            if (params[i].has_value()) {
+                sqlite3_bind_text(stmt, i + 1, params[i]->c_str(), -1, SQLITE_TRANSIENT);
+            }
         }
 
         res = sqlite3_step(stmt);

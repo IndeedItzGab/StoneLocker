@@ -17,6 +17,7 @@
 // createtable
 
 namespace stonelocker::database {
+    using SQLParam = std::optional<std::string>;
     class Manager {
     public:
         explicit Manager(const std::string &path);
@@ -26,7 +27,8 @@ namespace stonelocker::database {
         Manager &operator=(const Manager &) = delete;
 
         void close();
-        void execute(const std::string &sql, const std::vector<std::string> &params= {});
+
+        void execute(const std::string &sql, const std::vector<SQLParam> &params= {});
         std::vector<std::map<std::string, std::string>> query(const std::string &sql, const std::vector<std::string> &params = {});
         void createTable(const std::string &table, const std::string &column);
 

@@ -11,10 +11,10 @@ namespace stonelocker::events {
         //plugin.getLogger().info("{}", entity.getLocation().get);
         const int locationX = std::floor(entity.getLocation().getX());
         const int locationZ = std::floor(entity.getLocation().getZ());
-        const int isInLand = plugin.landsDB->check(locationX, locationZ);
+        const auto isInLand = plugin.landsDB->check(locationX, locationZ);
 
         // Still on experimental mode;
-        if (isInLand) {
+        if (isInLand.first > -1 && isInLand.second != player.getXuid()) {
             player.sendMessage("You can't touch this cute entity.");
             event.cancel();
         }

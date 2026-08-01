@@ -26,7 +26,7 @@ target_include_directories(sqlite3 PUBLIC ${sqlite3_SOURCE_DIR})
 set_target_properties(sqlite3 PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 # Collect all source files
-file(GLOB_RECURSE PLUGIN_SOURCES
+file(GLOB_RECURSE PLUGIN_SOURCES CONFIGURE_DEPENDS
         src/*.cpp
 )
 

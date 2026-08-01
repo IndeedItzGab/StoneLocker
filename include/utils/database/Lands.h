@@ -13,9 +13,9 @@ namespace stonelocker::database {
         void createLand(const std::string &xuid, int ox, int sx, int oz, int sz);
         void resizeLand(const std::string &xuid, const int &landId,int &ox, int &sx, int &oz, int &sz);
         void deleteLand(const int landId);
-        int check(const int &x, const int &z);
+        std::pair<int, std::string> check(const int &x, const int &z);
 
-        void permissions(const int type, const std::string &xuid, const std::vector<int> &lands);
+        void permissions(const int type, const std::string &xuid, const std::pair<int, std::optional<int>> &lands);
     private:
         void createTables();
     };

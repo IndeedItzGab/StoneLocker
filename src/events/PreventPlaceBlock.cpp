@@ -24,9 +24,9 @@ namespace stonelocker::events {
         auto &player = event.getPlayer();
         const int locationX = block.getX();
         const int locationZ = block.getZ();
-        const int isInLand = plugin.landsDB->check(locationX, locationZ);
+        const auto isInLand = plugin.landsDB->check(locationX, locationZ);
 
-        if (isInLand) {
+        if (isInLand.first > -1 && isInLand.second != player.getXuid()) {
             player.sendMessage("You can't place block here.");
             event.cancel();
         }

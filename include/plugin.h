@@ -10,6 +10,7 @@
 
 #include "./utils/database/Lands.h"
 
+#include "./events/PreventExplosion.h"
 #include "./events/PreventBlockInteraction.h"
 #include "./events/PreventBreakBlock.h"
 #include "./events/PreventEntityInteraction.h"
@@ -39,7 +40,8 @@ namespace stonelocker {
         void onBlockBreak(endstone::BlockBreakEvent &event);
         void onPlayerInteractBlock(endstone::PlayerInteractEvent &event);
         void onPlayerInteractActor(endstone::PlayerInteractActorEvent &event);
-        // void onExplosion(endstone::BlockExplodeEvent &event);
+        void onBlockExplosion(endstone::BlockExplodeEvent &event);
+        void onActorExplosion(endstone::ActorExplodeEvent &event);
     private:
         StoneLocker &plugin_;
     };
