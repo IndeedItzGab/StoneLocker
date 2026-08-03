@@ -11,9 +11,9 @@ namespace stonelocker::events {
         const int locationX = block.getX();
         const int locationZ = block.getZ();
 
-        const auto isInLand = plugin.landsDB->check(locationX, locationZ);
+        const auto [landId, owner, isLand, isAllowed] = plugin.landsDB->check({locationX, locationZ}, {player.getXuid(), 0});
 
-        if (isInLand.first > -1 && isInLand.second != player.getXuid()) {
+        if (landId > -1 && owner != player.getXuid() && !isAllowed) {
             player.sendMessage("You can't break block here.");
             event.cancel();
         }

@@ -4,14 +4,14 @@
 
 namespace stonelocker::commands {
     static bool callback(StoneLocker &plugin, endstone::CommandSender &sender, const std::vector<std::string> &params) {
-        const auto land = plugin.landsDB->check(sender.asActor()->getLocation().getX(), sender.asActor()->getLocation().getZ());
+        const auto [landId, owner, isLand, isAllowed] = plugin.landsDB->check({sender.asActor()->getLocation().getX(), sender.asActor()->getLocation().getZ()});
 
-        if (land.first > -1) {
-            plugin.landsDB->deleteLand(land.first);
-            sender.sendMessage("Land abandoned");
-        } else {
+        if (landId == -1 || owner != sender.asPlayer()->getXuid()) {
             sender.sendMessage("You have no land in this location lol bruh noob idk kys!");
+            return false;
         }
+        plugin.landsDB->deleteLand(landId);
+        sender.sendMessage("Land abandoned");
         return true;
     }
 

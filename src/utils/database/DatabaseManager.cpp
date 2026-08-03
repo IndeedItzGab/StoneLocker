@@ -53,13 +53,16 @@ namespace stonelocker::database {
         for (int i = 0; i < static_cast<int>(params.size()); ++i) {
             if (params[i].has_value()) {
                 sqlite3_bind_text(stmt, i + 1, params[i]->c_str(), -1, SQLITE_TRANSIENT);
+            } else {
+                sqlite3_bind_null(stmt, i + 1);
             }
         }
 
         res = sqlite3_step(stmt);
         sqlite3_finalize(stmt);
         if (res != SQLITE_DONE && res != SQLITE_ROW) {
-            throw std::runtime_error("SQL step error: " + std::string(sqlite3_errmsg(db_)));
+            std::string error = sqlite3_errmsg(db_);
+            throw std::runtime_error("SQL step error: " + error + " | QUERY: " + sql);
         }
     }
 

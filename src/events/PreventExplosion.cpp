@@ -11,9 +11,9 @@ namespace stonelocker::events {
         for (const auto &block : event.getBlockList()) {
             const int locationX = block->getX();
             const int locationZ = block->getZ();
-            const auto isInLand = plugin.landsDB->check(locationX, locationZ);
+            const auto [landId, owner, isLand, isAllowed] = plugin.landsDB->check({locationX, locationZ});
 
-            if (isInLand.first > -1) {
+            if (landId > -1) {
                 event.cancel();
             }
         }
